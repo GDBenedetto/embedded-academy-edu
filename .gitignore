@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output
+_build/
+_site/
+.worktrees/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,108 @@
+/* Embedded Academy – small additions on top of sphinx_rtd_theme. */
+
+/* ---- Right-hand "On this page" table of contents ---------------------- */
+.ea-page-toc {
+  display: none;
+}
+
+@media screen and (min-width: 1300px) {
+  .wy-nav-content:has(.ea-has-toc) {
+    max-width: 1100px;
+  }
+
+  .ea-has-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .ea-page-toc {
+    display: block;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    padding-left: 1rem;
+    border-left: 1px solid #e1e4e5;
+    font-size: 0.875rem;
+  }
+
+  .ea-page-toc-title {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: #404040;
+  }
+
+  .rst-content .ea-page-toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rst-content .ea-page-toc ul li {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  .rst-content .ea-page-toc ul ul {
+    padding-left: 0.75rem;
+  }
+
+  /* The first entry is the page title itself; only show its sub-sections. */
+  .rst-content .ea-page-toc > ul > li > a {
+    display: none;
+  }
+
+  .rst-content .ea-page-toc a {
+    display: block;
+    padding: 0.2rem 0;
+    color: #404040;
+  }
+
+  .rst-content .ea-page-toc a:hover {
+    color: #2980b9;
+  }
+}
+
+/* ---- Flyout menu (static hosting) ---------------------------------------- */
+.ea-flyout .rst-other-versions dl {
+  margin-bottom: 0.75rem;
+}
+
+.ea-flyout .rst-other-versions dt {
+  color: #808080;
+}
+
+.ea-flyout .ea-unavailable {
+  display: inline-block;
+  padding: 6px;
+  color: #8a8a8a;
+  font-style: italic;
+  cursor: not-allowed;
+}
+
+.ea-flyout .ea-note {
+  display: block;
+  padding: 0 6px;
+  font-size: 85%;
+  color: #8a8a8a;
+}
+
+.ea-flyout .ea-flyout-search input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  margin-top: 4px;
+  border-radius: 3px;
+  border: 1px solid #413d3d;
+}
+
+/* ---- Sidebar logo --------------------------------------------------------- */
+.wy-side-nav-search .wy-dropdown > a img.logo,
+.wy-side-nav-search > a img.logo {
+  max-width: 64px;
+}

@@ -1,0 +1,70 @@
+{#- Flyout menu for static hosting (GitHub Pages).
+    Reuses the markup and CSS classes of the native Read the Docs flyout
+    (.rst-versions), so the theme's own JavaScript handles opening and closing.
+    On Read the Docs (READTHEDOCS=True) this template renders nothing and the
+    theme shows the native Addons flyout instead. -#}
+{%- if ea_flyout and ea_flyout.enabled %}
+<div class="rst-versions rst-badge ea-flyout" data-toggle="rst-versions" role="note" aria-label="{{ ea_strings.flyout_label }}">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> {{ project }}</span>
+    {{ ea_flyout.current_language }} &middot; v: {{ ea_flyout.current_version }}
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>{{ ea_strings.languages }}</dt>
+      {%- for lang in ea_flyout.languages %}
+      <dd{% if lang.current %} class="rtd-current-item"{% endif %}>
+        <a href="{{ lang.url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}" title="{{ lang.name }}">{{ lang.code }}</a>
+      </dd>
+      {%- endfor %}
+    </dl>
+    <dl>
+      <dt>{{ _('Versions') }}</dt>
+      {%- for v in ea_flyout.versions %}
+      <dd{% if v.current %} class="rtd-current-item"{% endif %}>
+        <a href="{{ v.url }}">{{ v.slug }}</a>
+      </dd>
+      {%- endfor %}
+    </dl>
+    <dl>
+      <dt>{{ _('Downloads') }}</dt>
+      {%- for d in ea_flyout.downloads %}
+      <dd>
+        {%- if ea_flyout.downloads_available %}
+        <a href="{{ d.url }}" download>{{ d.label }}</a>
+        {%- else %}
+        <span class="ea-unavailable" title="{{ ea_strings.downloads_unavailable }}">{{ d.label }}</span>
+        {%- endif %}
+      </dd>
+      {%- endfor %}
+      {%- if not ea_flyout.downloads_available %}
+      <dd class="ea-note">{{ ea_strings.downloads_unavailable }}</dd>
+      {%- endif %}
+    </dl>
+    <dl>
+      <dt>{{ ea_strings.project_links }}</dt>
+      <dd><a href="{{ ea_flyout.github_url }}"><span class="fa fa-github"></span> GitHub</a></dd>
+      <dd>
+        {%- if ea_flyout.rtd_active %}
+        <a href="{{ ea_flyout.rtd_url }}">Read the Docs</a>
+        {%- else %}
+        <span class="ea-unavailable" title="{{ ea_strings.planned }}">Read the Docs ({{ ea_strings.planned }})</span>
+        {%- endif %}
+      </dd>
+    </dl>
+    <dl>
+      <dt>{{ _('Search') }}</dt>
+      <dd>
+        <form class="ea-flyout-search" action="{{ ea_flyout.search_url }}" method="get" role="search">
+          <input class="wy-form" type="text" name="q" aria-label="{{ _('Search docs') }}" placeholder="{{ _('Search docs') }}" />
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </dd>
+    </dl>
+    <hr />
+    <small>{{ ea_strings.hosted_on }} <a href="https://pages.github.com/">GitHub Pages</a></small>
+  </div>
+</div>
+{%- endif %}

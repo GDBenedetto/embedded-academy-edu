@@ -1,0 +1,17 @@
+{#- Extends the official sphinx_rtd_theme layout.
+    Adds a right-hand "On this page" table of contents. -#}
+{%- extends "!layout.html" %}
+
+{%- block document %}
+<div class="ea-document{% if display_toc %} ea-has-toc{% endif %}">
+  <div class="ea-article" itemprop="articleBody">
+    {% block body %}{% endblock %}
+  </div>
+  {%- if display_toc %}
+  <aside class="ea-page-toc" aria-label="{{ ea_strings.on_this_page }}">
+    <p class="ea-page-toc-title">{{ ea_strings.on_this_page }}</p>
+    {{ toc }}
+  </aside>
+  {%- endif %}
+</div>
+{%- endblock %}
