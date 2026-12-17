@@ -1,2 +1,0 @@
-Bedingungen und Operatoren
-==========================

@@ -1,2 +1,0 @@
-Applicazioni IoT
-================

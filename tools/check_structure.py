@@ -21,7 +21,9 @@ def pages(lang_dir):
     return {
         p.relative_to(lang_dir).with_suffix("").as_posix()
         for p in lang_dir.rglob("*")
-        if p.suffix in SOURCE_SUFFIXES and "_build" not in p.parts
+        if p.suffix in SOURCE_SUFFIXES
+        and p.name not in sc.EXCLUDED_SOURCE_FILES
+        and "_build" not in p.parts
     }
 
 

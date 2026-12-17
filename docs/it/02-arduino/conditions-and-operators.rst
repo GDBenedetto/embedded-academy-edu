@@ -1,2 +1,0 @@
-Condizioni e operatori
-======================

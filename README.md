@@ -34,12 +34,16 @@ docs/
   en/ de/ it/                One Sphinx project per language, same file tree
     conf.py                  Calls make_config("<lang>")
     index.rst                Home page (root toctree)
-    01-embedded-systems/     Chapter folder: index.rst (chapter title + toctree) + pages
-    02-arduino/
-    03-esp32/
-    04-programming/
-    05-communication-protocols/
-    06-projects-and-exercises/
+    01-development-tools-and-workflow/
+    02-programming-fundamentals/
+    03-embedded-systems-fundamentals/
+    04-microcontroller-programming/
+    05-microcontroller-platforms/
+      arduino/ esp32/ raspberry-pi-pico/
+    06-communication-interfaces-and-protocols/
+      wired-interfaces/ wireless-communication/ networking-and-messaging/
+    07-advanced-embedded-systems/
+    08-projects-and-practical-applications/
   de/.readthedocs.yaml       Read the Docs config for the German translation project
   it/.readthedocs.yaml       Read the Docs config for the Italian translation project
 tools/
@@ -51,7 +55,23 @@ tools/
 
 * **File and folder names are English and identical in every language.** Only the page titles are translated. Identical paths are what let the language selector open the same page in another language. `tools/check_structure.py` enforces this.
 * reStructuredText (`.rst`) is the main format. Markdown (`.md`) is supported through MyST Parser.
-* Chapter `index.rst` files use `:hidden:` toctrees, so the sidebar, breadcrumbs and previous/next buttons provide the navigation.
+* Category and platform `index.rst` files use `:hidden:` toctrees, so the sidebar, breadcrumbs and previous/next buttons provide the navigation.
+* The hierarchy is an empty content skeleton. Every leaf page contains only its title; adding technical explanations or examples is reserved for the separately approved content phase.
+
+### Learning progression
+
+The eight top-level sections are ordered for a beginner's route:
+
+1. **Development Tools and Workflow** — environment, IDEs, Git/GitHub, build systems, debugging, testing and documentation tools. Version control appears early because it applies throughout the course.
+2. **Programming Fundamentals** — C/C++, types, operators, control flow, functions, arrays/strings, pointers/references, data structures and object-oriented programming.
+3. **Embedded Systems Fundamentals** — architecture, processors, memory/registers, signals, electronics and conceptual GPIO.
+4. **Microcontroller Programming** — generic program structure, I/O, ADC, PWM, interrupts/timers, embedded C/C++, sensors, actuators and displays. Arduino's `setup()`/`loop()` is kept platform-specific.
+5. **Microcontroller Platforms** — separate Arduino, ESP32 and Raspberry Pi Pico subtrees for hardware, APIs, frameworks and platform integrations.
+6. **Communication Interfaces and Protocols** — wired interfaces, wireless communication, networking and messaging. Core protocol pages are kept separate from platform integrations.
+7. **Advanced Embedded Systems** — real-time systems, RTOS, multitasking/scheduling, memory management, system integration and IoT architecture.
+8. **Projects and Practical Applications** — levelled projects, IoT, lab exercises, assignments and integrated systems.
+
+The generic “other microcontroller platforms” topic is omitted because it has no defined platform scope; concrete platforms can be added as subtrees. Generic communication topics are not repeated under Arduino or ESP32.
 
 ---
 
@@ -145,12 +165,12 @@ The documentation sources contain nothing specific to GitHub Pages. To move:
 ## Extending the documentation
 
 ### Add a page
-1. Create the file at the same path in **every** language, for example `docs/en/02-arduino/interrupts.rst`, `docs/de/02-arduino/interrupts.rst` and `docs/it/02-arduino/interrupts.rst`. Each file gets its translated title.
-2. Add the file name to the toctree in each language's chapter `index.rst`.
+1. Create the file at the same path in **every** language, for example `docs/en/05-microcontroller-platforms/arduino/new-topic.rst`, with matching German and Italian paths and translated titles.
+2. Add the page to the closest category/platform `index.rst` toctree in each language.
 3. Run `make check`.
 
 ### Add a chapter
-Create a new numbered folder, for example `07-…/`, with an `index.rst` in every language. Add `07-…/index` to the toctree in each `index.rst`.
+Create a new numbered top-level category folder in all three language trees, with an `index.rst` containing its title and a hidden toctree. Add that category's `index` to each language root toctree. For nested content, create matching subsection folders and indexes in all languages.
 
 ### Add a language
 1. Copy an existing tree, for example `cp -R docs/en docs/fr`. Set `make_config("fr")` in `docs/fr/conf.py` and translate the titles.

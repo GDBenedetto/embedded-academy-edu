@@ -6,6 +6,7 @@ script only passes optional environment variables (``EA_VERSION``,
 ``EA_DOWNLOADS``), and on Read the Docs the native flyout is used instead.
 """
 
+import json
 import os
 
 import site_config as sc
@@ -18,7 +19,11 @@ CURRENT_VERSION = (
     or os.environ.get("READTHEDOCS_VERSION")
     or sc.DEFAULT_VERSION
 )
-DOWNLOADS_BUILT = os.environ.get("EA_DOWNLOADS") == "1"
+FULL_SITE_BUILD = os.environ.get("EA_FULL_SITE") == "1"
+DOWNLOADS_BUILT = FULL_SITE_BUILD and os.environ.get("EA_DOWNLOADS") == "1"
+AVAILABLE_PAGES_BY_VERSION = json.loads(
+    os.environ.get("EA_AVAILABLE_PAGES", "{}")
+)
 
 # Interface strings used by the custom templates. Strings already provided by
 # Sphinx or the theme (e.g. "Versions", "Search") are translated by them.
@@ -29,6 +34,7 @@ UI_STRINGS = {
         "flyout_label": "Versions, languages and downloads",
         "project_links": "Project links",
         "planned": "planned",
+        "unavailable": "unavailable",
         "downloads_unavailable": "Downloads are only available in the published site build.",
         "hosted_on": "Hosted on",
     },
@@ -38,6 +44,7 @@ UI_STRINGS = {
         "flyout_label": "Versionen, Sprachen und Downloads",
         "project_links": "Projektlinks",
         "planned": "geplant",
+        "unavailable": "nicht verfügbar",
         "downloads_unavailable": "Downloads sind nur in der veröffentlichten Website verfügbar.",
         "hosted_on": "Gehostet auf",
     },
@@ -47,6 +54,7 @@ UI_STRINGS = {
         "flyout_label": "Versioni, lingue e download",
         "project_links": "Link del progetto",
         "planned": "pianificato",
+        "unavailable": "non disponibile",
         "downloads_unavailable": "I download sono disponibili solo nel sito pubblicato.",
         "hosted_on": "Ospitato su",
     },
@@ -60,6 +68,17 @@ def _flyout_context(app, pagename, templatename, context, doctree):
     version_path = sc.VERSIONS.get(CURRENT_VERSION, {"path": ""})["path"]
     site_root = lang_root + "../" + "../" * version_path.count("/")
     page = f"{pagename}.html"
+    if FULL_SITE_BUILD:
+        pages_by_version = {
+            version: {
+                code: set(docnames)
+                for code, docnames in languages.items()
+            }
+            for version, languages in AVAILABLE_PAGES_BY_VERSION.items()
+        }
+    else:
+        # A standalone Sphinx build contains only its current language/version.
+        pages_by_version = {CURRENT_VERSION: {language: {pagename}}}
 
     context["ea_flyout"] = {
         "enabled": not ON_RTD,
@@ -71,6 +90,8 @@ def _flyout_context(app, pagename, templatename, context, doctree):
                 "name": name,
                 "url": f"{site_root}{version_path}{code}/{page}",
                 "current": code == language,
+                "available": pagename
+                in pages_by_version.get(CURRENT_VERSION, {}).get(code, set()),
             }
             for code, name in sc.LANGUAGES.items()
         ],
@@ -79,6 +100,8 @@ def _flyout_context(app, pagename, templatename, context, doctree):
                 "slug": slug,
                 "url": f"{site_root}{meta['path']}{language}/{page}",
                 "current": slug == CURRENT_VERSION,
+                "available": pagename
+                in pages_by_version.get(slug, {}).get(language, set()),
             }
             for slug, meta in sc.VERSIONS.items()
         ],
@@ -96,7 +119,6 @@ def _flyout_context(app, pagename, templatename, context, doctree):
         "rtd_url": sc.RTD_PROJECT_URL,
         "rtd_active": sc.RTD_ACTIVE,
     }
-
 
 def make_config(language):
     basename = sc.download_basename(language)
@@ -118,7 +140,7 @@ def make_config(language):
         "source_suffix": {".rst": "restructuredtext", ".md": "markdown"},
         "root_doc": "index",
         "templates_path": [os.path.join(SHARED_DIR, "_templates")],
-        "exclude_patterns": ["_build", ".readthedocs.yaml"],
+        "exclude_patterns": ["_build", ".readthedocs.yaml", *sc.EXCLUDED_SOURCE_FILES],
         # -- HTML ------------------------------------------------------------
         "html_theme": "sphinx_rtd_theme",
         "html_static_path": [os.path.join(SHARED_DIR, "_static")],
@@ -129,7 +151,7 @@ def make_config(language):
         "html_show_sourcelink": False,
         "html_copy_source": False,
         "html_theme_options": {
-            "navigation_depth": 3,
+            "navigation_depth": 4,
             "collapse_navigation": True,
             "sticky_navigation": True,
             "prev_next_buttons_location": "bottom",

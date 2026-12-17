@@ -15,7 +15,11 @@
       <dt>{{ ea_strings.languages }}</dt>
       {%- for lang in ea_flyout.languages %}
       <dd{% if lang.current %} class="rtd-current-item"{% endif %}>
+        {%- if lang.available %}
         <a href="{{ lang.url }}" hreflang="{{ lang.code }}" lang="{{ lang.code }}" title="{{ lang.name }}">{{ lang.code }}</a>
+        {%- else %}
+        <span class="ea-unavailable" title="{{ ea_strings.unavailable }}">{{ lang.code }} ({{ ea_strings.unavailable }})</span>
+        {%- endif %}
       </dd>
       {%- endfor %}
     </dl>
@@ -23,7 +27,11 @@
       <dt>{{ _('Versions') }}</dt>
       {%- for v in ea_flyout.versions %}
       <dd{% if v.current %} class="rtd-current-item"{% endif %}>
+        {%- if v.available %}
         <a href="{{ v.url }}">{{ v.slug }}</a>
+        {%- else %}
+        <span class="ea-unavailable" title="{{ ea_strings.unavailable }}">{{ v.slug }} ({{ ea_strings.unavailable }})</span>
+        {%- endif %}
       </dd>
       {%- endfor %}
     </dl>
