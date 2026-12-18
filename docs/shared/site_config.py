@@ -34,8 +34,8 @@ VERSIONS = {
 }
 DEFAULT_VERSION = "latest"
 
-# Local duplicate backup files are excluded from Sphinx and structural checks.
-EXCLUDED_SOURCE_FILES = ("index 2.rst",)
+# Source file names excluded from Sphinx and structural checks.
+EXCLUDED_SOURCE_FILES = ()
 
 # Download formats offered per language and version.
 DOWNLOAD_FORMATS = {

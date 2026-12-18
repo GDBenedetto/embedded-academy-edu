@@ -92,9 +92,69 @@ tools/
 ```
 
 The topic names in the tree are page slugs; each is an `.rst` file. Category
-and platform `index.rst` files hold hidden toctrees. Leaf pages currently
-contain only their titles: educational explanations, examples and exercises
-are intentionally not part of this phase.
+and platform `index.rst` files hold hidden toctrees. Pages that are not yet
+written contain only their titles.
+
+## Writing pages
+
+Read the Docs runs the builder configured in `.readthedocs.yaml` (Sphinx), so
+file and markup rules follow Sphinx and the conventions below.
+
+| Aspect | Rule |
+|---|---|
+| File type | reStructuredText (`.rst`). MyST Markdown is enabled but not used for pages. |
+| File name | Lowercase kebab-case slug, ASCII only, no spaces: `operators-and-conditions.rst` |
+| Location | `docs/<language>/<NN-category>/<slug>.rst`; identical path in `en/`, `de/` and `it/` |
+| Registration | Add the slug (without `.rst`) to the parent `index.rst` toctree. Unlisted pages cause a warning, which fails the build. |
+| Encoding | UTF-8, LF line endings, spaces only, 3-space indentation inside directives |
+| Title | One page title per file; underline length equals the title length |
+| Heading levels | `=` page title, `-` section, `~` subsection, `^` sub-subsection |
+| Labels | Page label above the title: `.. _<prefix>-<slug>:` (for example `pf-loops`) |
+| Cross-references | `` :doc:`loops` `` for pages, `` :ref:`pf-loops` `` for labels |
+| Code | `.. code-block:: c` or `cpp`, optional `:caption:` |
+| Callouts | `.. note::`, `.. tip::`, `.. warning::` |
+| Images | Page-specific `images/` folder next to the page; `.. figure::` with `:alt:` |
+
+Every leaf page uses the same section order:
+
+```rst
+.. _pf-loops:
+
+Loops
+=====
+
+.. rubric:: Learning objectives
+
+- ...
+
+Overview
+--------
+
+Concepts
+--------
+
+Subtopic
+~~~~~~~~
+
+Examples
+--------
+
+Common pitfalls
+---------------
+
+Exercises
+---------
+
+Summary
+-------
+
+See also
+--------
+
+- :doc:`variables-and-data-types`
+```
+
+`docs/en/02-programming-fundamentals/loops.rst` is a complete example.
 
 ## Shared images and other assets
 
