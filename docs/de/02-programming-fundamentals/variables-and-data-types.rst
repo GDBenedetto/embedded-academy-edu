@@ -71,13 +71,13 @@ Da ``int`` plattformabhängig ist, verwendet Embedded-Code oft die Typen aus
      - Wertebereich
    * - ``uint8_t`` / ``int8_t``
      - 8 Bit
-     - 0 … 255 / −128 … 127
+     - 0 bis 255 / -128 bis 127
    * - ``uint16_t`` / ``int16_t``
      - 16 Bit
-     - 0 … 65 535 / −32 768 … 32 767
+     - 0 bis 65 535 / -32 768 bis 32 767
    * - ``uint32_t`` / ``int32_t``
      - 32 Bit
-     - 0 … 4 294 967 295 / etwa ±2,1 × 10⁹
+     - 0 bis 4 294 967 295 / etwa +/- 2,1 Milliarden
 
 ``bool`` (in C aus ``<stdbool.h>``, in C++ eingebaut) speichert ``true`` oder
 ``false``.
@@ -154,7 +154,7 @@ Häufige Fehler
 
 #. ``sizeof`` für die grundlegenden Typen auf dem Board und dem PC ausgeben.
 #. Den kleinsten passenden Festbreite-Typ für Prozent, Temperatur in
-   0,1 °C von −40 °C bis 125 °C und einen Millisekundenzähler bestimmen.
+   Zehntelgrad C von -40 bis 125 Grad C und einen Millisekundenzähler bestimmen.
 #. Erklären, warum ein von einem Interrupt verändertes Flag ``volatile``
    sein muss.
 

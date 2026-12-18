@@ -71,13 +71,13 @@ di ``<stdint.h>``:
      - Intervallo
    * - ``uint8_t`` / ``int8_t``
      - 8 bit
-     - 0 … 255 / −128 … 127
+     - 0 a 255 / -128 a 127
    * - ``uint16_t`` / ``int16_t``
      - 16 bit
-     - 0 … 65 535 / −32 768 … 32 767
+     - 0 a 65 535 / -32 768 a 32 767
    * - ``uint32_t`` / ``int32_t``
      - 32 bit
-     - 0 … 4 294 967 295 / circa ±2,1 × 10⁹
+     - 0 a 4 294 967 295 / circa +/- 2,1 miliardi
 
 In C, ``bool`` richiede ``<stdbool.h>``; in C++ è integrato. Memorizza
 ``true`` o ``false``.
@@ -154,7 +154,8 @@ Esercizi
 
 #. Stampare ``sizeof`` per i tipi fondamentali sulla scheda e sul PC.
 #. Scegliere il tipo a larghezza fissa più piccolo per una percentuale, una
-   temperatura in 0,1 °C tra −40 °C e 125 °C e un contatore in millisecondi.
+   temperatura in decimi di grado C da -40 a 125 gradi C e un contatore in
+   millisecondi.
 #. Spiegare perché un flag modificato da un interrupt deve essere ``volatile``.
 
 Riepilogo

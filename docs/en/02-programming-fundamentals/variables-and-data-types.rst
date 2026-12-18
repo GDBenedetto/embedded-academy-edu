@@ -74,13 +74,13 @@ Because ``int`` differs between platforms, embedded code uses the types from
      - Range
    * - ``uint8_t`` / ``int8_t``
      - 8 bit
-     - 0 … 255 / −128 … 127
+     - 0 to 255 / -128 to 127
    * - ``uint16_t`` / ``int16_t``
      - 16 bit
-     - 0 … 65 535 / −32 768 … 32 767
+     - 0 to 65 535 / -32 768 to 32 767
    * - ``uint32_t`` / ``int32_t``
      - 32 bit
-     - 0 … 4 294 967 295 / about ±2.1 × 10⁹
+     - 0 to 4 294 967 295 / about +/- 2.1 billion
 
 ``bool`` (from ``<stdbool.h>`` in C, built-in in C++) stores ``true`` or
 ``false``.
@@ -154,8 +154,8 @@ Exercises
 ---------
 
 #. Print ``sizeof`` of all basic types on your board and on your PC.
-#. Choose the smallest fixed-width type for: a percentage, a temperature
-   in 0.1 °C from −40 °C to 125 °C, and a millisecond timestamp.
+#. Choose the smallest fixed-width type for a percentage, a temperature in
+   tenths of a degree C from -40 to 125 degrees C, and a millisecond timestamp.
 #. Explain why a flag shared with an interrupt must be ``volatile``.
 
 Summary
