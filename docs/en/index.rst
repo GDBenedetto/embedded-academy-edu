@@ -7,3 +7,5 @@ Embedded Academy
 
    02-programming-fundamentals/index
    01-development-tools-and-workflow/index
+   03-wireless-communication/index
+   04-projects/index

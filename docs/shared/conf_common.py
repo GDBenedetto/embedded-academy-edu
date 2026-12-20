@@ -120,11 +120,18 @@ def _flyout_context(app, pagename, templatename, context, doctree):
         "rtd_active": sc.RTD_ACTIVE,
     }
 
+
+def _uart_copy_context(app, pagename, templatename, context, doctree):
+    if pagename == "04-projects/uart":
+        app.add_js_file("js/uart-copy.js", defer="defer")
+
+
 def make_config(language):
     basename = sc.download_basename(language)
 
     def setup(app):
         app.connect("html-page-context", _flyout_context)
+        app.connect("html-page-context", _uart_copy_context)
 
     return {
         "setup": setup,

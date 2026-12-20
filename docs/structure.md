@@ -17,13 +17,20 @@ docs/
 │   ├── 01-development-tools-and-workflow/
 │   │   ├── index.rst
 │   │   └── git-and-version-control.rst
-│   └── 02-programming-fundamentals/
+│   ├── 02-programming-fundamentals/
+│   │   ├── index.rst
+│   │   ├── c-fundamentals.rst
+│   │   ├── cpp-fundamentals.rst
+│   │   ├── loops.rst
+│   │   ├── operators-and-conditions.rst
+│   │   └── variables-and-data-types.rst
+│   ├── 03-wireless-communication/
+│   │   ├── index.rst
+│   │   ├── 433-mhz-rf-transmitter-and-receiver.rst
+│   │   └── csv-control-messages.rst
+│   └── 04-projects/
 │       ├── index.rst
-│       ├── c-fundamentals.rst
-│       ├── cpp-fundamentals.rst
-│       ├── loops.rst
-│       ├── operators-and-conditions.rst
-│       └── variables-and-data-types.rst
+│       └── uart.rst
 ├── de/  Same documentation page paths, with German content
 ├── it/  Same documentation page paths, with Italian content
 └── requirements.txt
@@ -33,10 +40,11 @@ tools/
 └── check_structure.py
 ```
 
-The German `git-and-version-control.rst` page has content; its English and
-Italian counterparts are retained to keep page paths aligned for the language
-selector. Category index pages are kept only when their toctree contains
-documentation pages.
+The German `git-and-version-control.rst`,
+`433-mhz-rf-transmitter-and-receiver.rst` and `csv-control-messages.rst` pages
+have content; their English and Italian counterparts are retained as title-only
+placeholders to keep page paths aligned for the language selector. Category
+index pages are kept only when their toctree contains documentation pages.
 
 ## Writing pages
 
@@ -58,7 +66,7 @@ file and markup rules follow Sphinx and the conventions below.
 | Callouts | `.. note::`, `.. tip::`, `.. warning::` |
 | Images | Page-specific `images/` folder next to the page; `.. figure::` with `:alt:` |
 
-Every leaf page uses the same section order:
+Teaching pages use the following section order:
 
 ```rst
 .. _pf-loops:
@@ -98,6 +106,10 @@ See also
 ```
 
 `docs/en/02-programming-fundamentals/loops.rst` is a complete example.
+
+Project pages prioritize source code: use a short title, a `src/` tree and
+file paths as headings. Keep source files under `projects/<project>/src/`
+and use `literalinclude` to show the same files in all languages.
 
 ## Shared images and other assets
 

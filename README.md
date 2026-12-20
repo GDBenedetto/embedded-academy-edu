@@ -12,7 +12,7 @@ Built with [Sphinx](https://www.sphinx-doc.org/) and the official [Read the Docs
 
 Published site: <https://gdbenedetto.github.io/embedded-academy-edu/>
 
-> **Current content:** The programming lessons are available in all three languages. The Git lesson is currently written in German only.
+> **Current content:** The programming lessons are available in all three languages. The Git lesson and the 433 MHz RF lesson are currently written in German only.
 
 ---
 
@@ -36,6 +36,7 @@ docs/
     index.rst                Home page (root toctree)
     01-development-tools-and-workflow/
     02-programming-fundamentals/
+    03-wireless-communication/
   de/.readthedocs.yaml       Read the Docs config for the German translation project
   it/.readthedocs.yaml       Read the Docs config for the Italian translation project
 tools/
@@ -54,6 +55,7 @@ tools/
 
 1. **Programming Fundamentals** — C and C++ basics, variables and data types, operators and conditions, and loops.
 2. **Development Tools and Workflow** — Git and version control.
+3. **Wireless Communication** — 433 MHz RF transmitter and receiver.
 
 ---
 
@@ -103,6 +105,16 @@ make serve                    # http://localhost:8000/
 ```
 
 Use `make site` or `make site-fast` to test the flyout. Language and version links only resolve inside the full `_site/` layout.
+
+### Preview German documentation in VS Code
+
+Install the Esbonio extension and create the `.venv` environment as above.
+Open a German `.rst` file and run **Esbonio: Preview Documentation in Split
+Window**. The configuration in `docs/de/pyproject.toml` selects the local
+environment and keeps the German Sphinx project separate from other languages.
+If Esbonio was already running, use **Esbonio: Restart Language Server**.
+An `esbonio.sphinx.pythonCommand` setting in VS Code takes precedence over the
+project configuration; remove or adjust it if it selects another environment.
 
 ---
 

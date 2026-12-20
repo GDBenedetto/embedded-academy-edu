@@ -106,6 +106,7 @@ denselben Ordner weiter.
    cd <repository>
 
    # 2. Neuen Branch erstellen und wechseln
+   git pull --ff-only # Änderungen vom Remote-Repository in den aktuellen Branch übernehmen
    git switch -c NewBranch
 
    # 3. Änderungen durchführen
