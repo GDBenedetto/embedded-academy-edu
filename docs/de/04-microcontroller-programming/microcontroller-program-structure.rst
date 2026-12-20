@@ -1,2 +1,0 @@
-Struktur von Mikrocontrollerprogrammen
-======================================

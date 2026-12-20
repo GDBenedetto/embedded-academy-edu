@@ -1,2 +1,0 @@
-Ambiente di sviluppo
-====================

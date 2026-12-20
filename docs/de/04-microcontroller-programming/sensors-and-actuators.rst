@@ -1,2 +1,0 @@
-Sensoren und Aktoren
-====================

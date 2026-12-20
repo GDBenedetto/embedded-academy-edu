@@ -1,2 +1,0 @@
-Projekte für Einsteiger
-=======================

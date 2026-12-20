@@ -1,2 +1,0 @@
-Comunicazione seriale con Arduino
-=================================

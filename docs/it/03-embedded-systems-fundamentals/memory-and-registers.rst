@@ -1,2 +1,0 @@
-Memoria e registri
-==================

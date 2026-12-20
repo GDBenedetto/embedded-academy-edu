@@ -1,2 +1,0 @@
-Sistemi operativi real-time
-===========================

@@ -1,2 +1,0 @@
-Ingressi e uscite analogici
-===========================

@@ -1,2 +1,0 @@
-Funzioni principali di Arduino
-==============================

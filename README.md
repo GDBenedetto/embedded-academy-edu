@@ -1,6 +1,6 @@
 # Embedded Academy
 
-Multilingual technical documentation platform for education: embedded systems, Arduino, ESP32, C/C++, electronics, communication protocols, IoT/MQTT and practical projects.
+Multilingual documentation for learning embedded programming with C, C++ and Git.
 
 Built with [Sphinx](https://www.sphinx-doc.org/) and the official [Read the Docs theme](https://sphinx-rtd-theme.readthedocs.io/). Hosted on **GitHub Pages** for now, and ready to move to **Read the Docs Community**.
 
@@ -12,7 +12,7 @@ Built with [Sphinx](https://www.sphinx-doc.org/) and the official [Read the Docs
 
 Published site: <https://gdbenedetto.github.io/embedded-academy-edu/>
 
-> **Status: Phase 1 (structure only).** All pages exist, but each one contains only its title. Educational content is added in Phase 2.
+> **Current content:** The programming lessons are available in all three languages. The Git lesson is currently written in German only.
 
 ---
 
@@ -36,14 +36,6 @@ docs/
     index.rst                Home page (root toctree)
     01-development-tools-and-workflow/
     02-programming-fundamentals/
-    03-embedded-systems-fundamentals/
-    04-microcontroller-programming/
-    05-microcontroller-platforms/
-      arduino/ esp32/ raspberry-pi-pico/
-    06-communication-interfaces-and-protocols/
-      wired-interfaces/ wireless-communication/ networking-and-messaging/
-    07-advanced-embedded-systems/
-    08-projects-and-practical-applications/
   de/.readthedocs.yaml       Read the Docs config for the German translation project
   it/.readthedocs.yaml       Read the Docs config for the Italian translation project
 tools/
@@ -53,25 +45,15 @@ tools/
 
 ### Conventions
 
-* **File and folder names are English and identical in every language.** Only the page titles are translated. Identical paths are what let the language selector open the same page in another language. `tools/check_structure.py` enforces this.
+* **File and folder names are English and identical in every language.** Identical paths let the language selector open the same page in another language. `tools/check_structure.py` enforces this.
 * reStructuredText (`.rst`) is the main format. Markdown (`.md`) is supported through MyST Parser.
-* Category and platform `index.rst` files use `:hidden:` toctrees, so the sidebar, breadcrumbs and previous/next buttons provide the navigation.
-* The hierarchy is an empty content skeleton. Every leaf page contains only its title; adding technical explanations or examples is reserved for the separately approved content phase.
+* Category `index.rst` files use `:hidden:` toctrees, so the sidebar, breadcrumbs and previous/next buttons provide the navigation.
+* See [Documentation Structure](docs/structure.md) for the page list and writing conventions.
 
 ### Learning progression
 
-The eight top-level sections are ordered for a beginner's route:
-
-1. **Development Tools and Workflow** — environment, IDEs, Git/GitHub, build systems, debugging, testing and documentation tools. Version control appears early because it applies throughout the course.
-2. **Programming Fundamentals** — C/C++, types, operators, control flow, functions, arrays/strings, pointers/references, data structures and object-oriented programming.
-3. **Embedded Systems Fundamentals** — architecture, processors, memory/registers, signals, electronics and conceptual GPIO.
-4. **Microcontroller Programming** — generic program structure, I/O, ADC, PWM, interrupts/timers, embedded C/C++, sensors, actuators and displays. Arduino's `setup()`/`loop()` is kept platform-specific.
-5. **Microcontroller Platforms** — separate Arduino, ESP32 and Raspberry Pi Pico subtrees for hardware, APIs, frameworks and platform integrations.
-6. **Communication Interfaces and Protocols** — wired interfaces, wireless communication, networking and messaging. Core protocol pages are kept separate from platform integrations.
-7. **Advanced Embedded Systems** — real-time systems, RTOS, multitasking/scheduling, memory management, system integration and IoT architecture.
-8. **Projects and Practical Applications** — levelled projects, IoT, lab exercises, assignments and integrated systems.
-
-The generic “other microcontroller platforms” topic is omitted because it has no defined platform scope; concrete platforms can be added as subtrees. Generic communication topics are not repeated under Arduino or ESP32.
+1. **Programming Fundamentals** — C and C++ basics, variables and data types, operators and conditions, and loops.
+2. **Development Tools and Workflow** — Git and version control.
 
 ---
 
@@ -165,8 +147,8 @@ The documentation sources contain nothing specific to GitHub Pages. To move:
 ## Extending the documentation
 
 ### Add a page
-1. Create the file at the same path in **every** language, for example `docs/en/05-microcontroller-platforms/arduino/new-topic.rst`, with matching German and Italian paths and translated titles.
-2. Add the page to the closest category/platform `index.rst` toctree in each language.
+1. Create the file at the same path in **every** language, for example `docs/en/02-programming-fundamentals/new-topic.rst`, with matching German and Italian paths and translated titles.
+2. Add the page to the parent `index.rst` toctree in each language.
 3. Run `make check`.
 
 ### Add a chapter

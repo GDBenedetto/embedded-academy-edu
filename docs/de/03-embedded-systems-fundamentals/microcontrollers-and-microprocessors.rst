@@ -1,2 +1,0 @@
-Mikrocontroller und Mikroprozessoren
-====================================

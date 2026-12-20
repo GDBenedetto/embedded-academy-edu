@@ -1,2 +1,0 @@
-Esercizi con Arduino
-====================

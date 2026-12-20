@@ -1,2 +1,0 @@
-Architetture IoT
-================

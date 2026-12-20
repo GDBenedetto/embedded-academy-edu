@@ -89,8 +89,6 @@ initializes an object.
        int pin_;
    };
 
-Classes are covered in detail in :doc:`object-oriented-programming`.
-
 Examples
 --------
 
@@ -145,5 +143,3 @@ See also
 --------
 
 - :doc:`c-fundamentals`
-- :doc:`object-oriented-programming`
-- :doc:`pointers-and-references`

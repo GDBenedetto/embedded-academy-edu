@@ -88,8 +88,6 @@ inizializza l'oggetto.
        int pin_;
    };
 
-Le classi sono approfondite in :doc:`object-oriented-programming`.
-
 Esempi
 ------
 
@@ -144,5 +142,3 @@ Vedi anche
 ----------
 
 - :doc:`c-fundamentals`
-- :doc:`object-oriented-programming`
-- :doc:`pointers-and-references`

@@ -1,2 +1,0 @@
-Arduino Core Functions
-======================

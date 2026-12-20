@@ -1,2 +1,0 @@
-Pianificazione dei task
-=======================

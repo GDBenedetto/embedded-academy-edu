@@ -1,2 +1,0 @@
-Programmazione orientata agli oggetti
-=====================================

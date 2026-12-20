@@ -1,2 +1,0 @@
-Introduzione ai sistemi embedded
-================================

@@ -1,2 +1,0 @@
-Analoge Ein- und Ausgänge
-=========================

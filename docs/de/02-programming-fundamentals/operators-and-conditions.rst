@@ -168,4 +168,3 @@ Siehe auch
 
 - :doc:`variables-and-data-types`
 - :doc:`loops`
-- :doc:`../03-embedded-systems-fundamentals/memory-and-registers`

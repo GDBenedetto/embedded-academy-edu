@@ -1,2 +1,0 @@
-Integrazione di sistemi
-=======================

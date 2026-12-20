@@ -1,2 +1,0 @@
-Integrierte Systeme
-===================

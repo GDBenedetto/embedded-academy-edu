@@ -169,5 +169,3 @@ Siehe auch
 ----------
 
 - :doc:`operators-and-conditions`
-- :doc:`arrays-and-strings`
-- :doc:`../03-embedded-systems-fundamentals/memory-and-registers`

@@ -1,2 +1,0 @@
-Digitale Ein- und Ausgänge
-==========================

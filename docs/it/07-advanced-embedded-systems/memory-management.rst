@@ -1,2 +1,0 @@
-Gestione della memoria
-======================

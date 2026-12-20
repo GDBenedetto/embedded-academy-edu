@@ -155,5 +155,3 @@ Vedi anche
 ----------
 
 - :doc:`operators-and-conditions`
-- :doc:`functions`
-- :doc:`../04-microcontroller-programming/timers-and-counters`

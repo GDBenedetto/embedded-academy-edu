@@ -1,2 +1,0 @@
-Conversione analogico-digitale
-==============================

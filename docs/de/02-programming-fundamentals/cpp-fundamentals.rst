@@ -90,9 +90,6 @@ Konstruktor initialisiert ein Objekt.
        int pin_;
    };
 
-Klassen werden ausführlicher in :doc:`object-oriented-programming`
-behandelt.
-
 Beispiele
 ---------
 
@@ -147,5 +144,3 @@ Siehe auch
 ----------
 
 - :doc:`c-fundamentals`
-- :doc:`object-oriented-programming`
-- :doc:`pointers-and-references`

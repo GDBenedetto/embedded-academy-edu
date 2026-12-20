@@ -1,2 +1,0 @@
-Compiti pratici
-===============

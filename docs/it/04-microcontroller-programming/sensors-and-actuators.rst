@@ -1,2 +1,0 @@
-Sensori e attuatori
-===================

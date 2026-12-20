@@ -1,2 +1,0 @@
-Puntatori e riferimenti
-=======================

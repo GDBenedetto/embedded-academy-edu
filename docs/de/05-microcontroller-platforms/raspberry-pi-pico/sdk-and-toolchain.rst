@@ -1,2 +1,0 @@
-SDK und Toolchain
-=================

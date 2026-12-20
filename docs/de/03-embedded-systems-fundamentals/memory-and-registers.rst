@@ -1,2 +1,0 @@
-Speicher und Register
-=====================

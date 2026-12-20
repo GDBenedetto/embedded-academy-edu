@@ -1,2 +1,0 @@
-Einführung in eingebettete Systeme
-==================================

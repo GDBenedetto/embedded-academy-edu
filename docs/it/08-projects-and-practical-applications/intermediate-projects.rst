@@ -1,2 +1,0 @@
-Progetti di livello intermedio
-==============================

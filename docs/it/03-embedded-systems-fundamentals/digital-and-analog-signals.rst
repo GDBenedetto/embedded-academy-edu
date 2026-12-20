@@ -1,2 +1,0 @@
-Segnali digitali e analogici
-============================

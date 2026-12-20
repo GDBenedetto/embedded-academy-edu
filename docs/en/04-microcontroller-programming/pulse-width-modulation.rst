@@ -1,2 +1,0 @@
-Pulse-Width Modulation
-======================
