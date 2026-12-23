@@ -116,6 +116,8 @@ project URL, then open the cloned folder and continue using it.
 
    # 7. Upload the branch to GitHub or GitLab
    git push -u origin NewBranch
+   # Optional
+   git branch  # Lists all local branches. An asterisk (*) marks your active branch.
 
    # 8. Switch to the main branch
    git switch main
