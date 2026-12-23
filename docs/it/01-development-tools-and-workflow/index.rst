@@ -2,7 +2,7 @@ Strumenti di sviluppo e flusso di lavoro
 ========================================
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
+   :caption: Pagine del capitolo
 
    git-and-version-control

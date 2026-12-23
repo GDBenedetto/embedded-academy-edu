@@ -2,7 +2,7 @@ Development Tools and Workflow
 ==============================
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
+   :caption: Chapter pages
 
    git-and-version-control

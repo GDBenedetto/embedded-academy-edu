@@ -116,13 +116,6 @@ Häufige Fehler
 - **Schutz automatisch voraussetzen:** CSV bietet weder Fehlererkennung noch
   Schutz vor fremden Steuerbefehlen. Dafür sind zusätzliche Maßnahmen nötig.
 
-Übungen
--------
-
-#. Welche Werte enthält die Nachricht ``-30,0`` nach der obigen Vereinbarung?
-#. Lege fest, wie der Empfänger auf ``50,200`` und auf eine unterbrochene
-   Funkverbindung reagieren soll.
-
 Zusammenfassung
 ---------------
 

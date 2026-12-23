@@ -2,8 +2,8 @@ Fondamenti di programmazione
 ============================
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
+   :caption: Pagine del capitolo
 
    c-fundamentals
    cpp-fundamentals

@@ -19,10 +19,6 @@ anderen. Es besteht aus einem **Sender** und einem **Empfänger**, die beide auf
 Anwendungen sind Funkfernbedienungen, Wetter- und Temperatursensoren oder
 Türkontakte.
 
-Diese Modulkombination überträgt **simplex**: Der Sender kann nur senden und
-der Empfänger nur empfangen. Für einen Rückkanal braucht jede Seite einen
-Sender und einen Empfänger sowie ein Protokoll für die Antwort.
-
 Die Module haben Grenzen, die du bei der Planung kennen solltest:
 
 - Bei dieser Verdrahtung gibt es keine Empfangsbestätigung (ACK). Der Sender
@@ -181,7 +177,7 @@ ESP32. Die Pins entsprechen den Konstanten im Beispiel weiter unten.
    * - Sender
      - ``DATA``
      - Pin 12 (über Spannungsteiler)
-     - GPIO 18
+     - GPIO 7
    * - Empfänger
      - ``VCC``
      - 5 V
@@ -193,13 +189,17 @@ ESP32. Die Pins entsprechen den Konstanten im Beispiel weiter unten.
    * - Empfänger
      - ``DATA``
      - Pin 11
-     - GPIO 4
+     - GPIO 16
 
 .. warning::
 
    Der Sender verträgt laut Anbieterangabe höchstens 3,6 V. Betreibe ``VCC``
    niemals mit 5 V, auch wenn manche Anleitungen das für andere 433-MHz-Sender
    zeigen.
+
+   Der Empfänger PIN 4 und PIN 5 (DOATA) vertragen beides, da ihre Ausgangsspannung direkt der angelegten
+   Versorgungsspannung (VCC) entspricht. Da die beiden Pins nur Daten ausgeben (Output) und
+   nichts empfangen, richten sie sich nach der Stromversorgung des Moduls.
 
 .. warning::
 
@@ -337,7 +337,10 @@ Sender-Sketch
 
 Der Sketch sendet jede Sekunde den Text ``Hello``. Die Pin-Konstanten gelten
 für den Arduino Uno. Für den ESP32 verwendest du ``RX_PIN = 4``,
-``TX_PIN = 18`` und ``PTT_PIN = 19``.
+``TX_PIN = 18`` und ``PTT_PIN = 10``.
+
+**Anmerkung:** PTT_PIN ist kein Anschluss des Funkmoduls. Es ist ein zusätzlicher GPIO des ESP32, den RadioHead zur Steuerung eines Senders verwenden kann.
+
 
 .. code-block:: cpp
    :caption: Sender: sendet jede Sekunde Hello
@@ -347,7 +350,7 @@ für den Arduino Uno. Für den ESP32 verwendest du ``RX_PIN = 4``,
    constexpr uint16_t BIT_RATE = 2000;  // Übertragungsrate in Bit/s
    constexpr uint8_t RX_PIN = 11;       // Empfänger-DATA (hier ungenutzt)
    constexpr uint8_t TX_PIN = 12;       // Sender-DATA
-   constexpr uint8_t PTT_PIN = 10;      // von RadioHead geschaltet, unbelegt
+   constexpr uint8_t PTT_PIN = 10;      // von RadioHead geschaltet, unbelegt (hier ungenutzt)
 
    RH_ASK driver(BIT_RATE, RX_PIN, TX_PIN, PTT_PIN);
 
@@ -385,7 +388,7 @@ angekommen ist, und gibt sie im Serial Monitor aus (9600 Baud).
    constexpr uint16_t BIT_RATE = 2000;  // Übertragungsrate in Bit/s
    constexpr uint8_t RX_PIN = 11;       // Empfänger-DATA
    constexpr uint8_t TX_PIN = 12;       // Sender-DATA (hier ungenutzt)
-   constexpr uint8_t PTT_PIN = 10;      // von RadioHead geschaltet, unbelegt
+   constexpr uint8_t PTT_PIN = 10;      // von RadioHead geschaltet, unbelegt (hier ungenutzt)
 
    RH_ASK driver(BIT_RATE, RX_PIN, TX_PIN, PTT_PIN);
 
@@ -521,5 +524,6 @@ Siehe auch
 ----------
 
 - `RadioHead-Dokumentation <https://www.airspayce.com/mikem/arduino/RadioHead/>`__
-- `rc-switch <https://github.com/sui77/rc-switch>`__ für 433-MHz-Funksteckdosen
-  und Fernbedienungen
+- `rc-switch <https://github.com/sui77/rc-switch>`__ für 433-MHz-Funksteckdosen und Fernbedienungen
+- `RX470-4 (QIACHIP) Receiver <https://qiachip.github.io/qiachip/RX470-4/QIACHIP_RX470-4/>`__
+- `WL102-341 (QIACHIP) Transmitter <https://qiachip.github.io/qiachip/WL102-341/QIACHIP_WL102-341/>`__

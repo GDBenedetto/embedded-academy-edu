@@ -40,7 +40,7 @@ Ersetze den Beispielpfad durch den Pfad zu deinem Projekt:
 .. code-block:: bash
 
    pwd
-   cd "$HOME/Projekte/led-blink"
+   cd "$HOME/folder_1/folder_2"
    pwd
 
 Ob der aktuelle Ordner eine Rolle spielt, hängt vom Befehl ab:
@@ -65,7 +65,7 @@ Führe für ein neues lokales Projekt diese Befehle in einem leeren Ordner aus:
 
    # README-Datei erstellen oder überschreiben, falls sie bereits vorhanden ist.
    # Den Inhalt der README-Datei festlegen.
-   printf '# LED blink firmware\n' > README.md
+   printf '# Readme Title\n' > README.md
    git status              # Anzeigen, was Git erkennt
    git add README.md       # Datei für den nächsten Commit vormerken
    # Alternativ: git add .   # Alle Änderungen für den nächsten Commit vormerken
@@ -92,8 +92,8 @@ Auf einem **Branch** kannst du eine Änderung vornehmen, ohne den Hauptbranch
 zu verändern.
 Ein **Remote** ist eine andere Kopie des Repositorys, die oft online liegt.
 
-Täglicher Arbeitsablauf
------------------------
+Täglicher Arbeitsablauf (End-2-End-Workflow)
+--------------------------------------------
 
 Führe bei einem vorhandenen Projekt einmal ``git clone <repository-url>``
 mit der Projekt-URL aus und öffne den geklonten Ordner. Verwende danach

@@ -2,8 +2,8 @@ Programming Fundamentals
 ========================
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
+   :caption: Chapter pages
 
    c-fundamentals
    cpp-fundamentals

@@ -9,3 +9,4 @@ Embedded Academy
    01-development-tools-and-workflow/index
    03-wireless-communication/index
    04-projects/index
+   05-controllers-and-boards/index
